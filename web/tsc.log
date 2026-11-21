@@ -1,0 +1,5 @@
+npm error code UNABLE_TO_VERIFY_LEAF_SIGNATURE
+npm error errno UNABLE_TO_VERIFY_LEAF_SIGNATURE
+npm error request to https://registry.npmjs.org/tsc failed, reason: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+npm error A complete log of this run can be found in: C:\Users\julia\AppData\Local\npm-cache\_logs\2026-11-21T15_40_22_222Z-debug-0.log
+done

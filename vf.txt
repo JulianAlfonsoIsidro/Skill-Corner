@@ -1,0 +1,16 @@
+n shots compared = 1345; dropped = {'no_frame': 0, 'shooter_missing': 0, 'no_flip_info': 0}
+distance: signed err mean=-0.042 median=0.000 ft; abs err median=0.000 p90=0.000 p99=1.391 max=2.880
+shots.distance range 0.2..67.4
+three agreement = 0.9405 (1265/1345)
+feature is_three  False  True 
+shots.three                   
+False               844      7
+True                 73    421
+disagreements n=80: feature dist range 19.50..24.12; shots.distance range 21.59..22.41
+               dist_to_hoop               distance              
+                        min median    max      min median    max
+three is_three                                                  
+False True             21.8  22.67  24.12    21.59  21.89  22.28
+True  False            19.5  21.37  22.10    21.62  22.27  22.41
+shots.distance for three=True: min=21.62 p1=21.84 median=23.51
+shots.distance for three=False: p99=21.58 max=22.28

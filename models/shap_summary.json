@@ -1,0 +1,20 @@
+{
+  "n_rows": 1060,
+  "expected_value": 43.572923225325724,
+  "mean_abs_shap": {
+    "dist_to_hoop": 9.778221385515183,
+    "shot_angle": 1.8735786310713374,
+    "is_three": 0.0,
+    "closest_def_dist": 6.016574575861068,
+    "contest_angle": 1.5198364359160492,
+    "defender_between": 1.7867036633926938
+  },
+  "ranking": [
+    "dist_to_hoop",
+    "closest_def_dist",
+    "shot_angle",
+    "defender_between",
+    "contest_angle",
+    "is_three"
+  ]
+}

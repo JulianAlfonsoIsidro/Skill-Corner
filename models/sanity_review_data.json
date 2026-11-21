@@ -1,0 +1,760 @@
+{
+ "top": [
+  {
+   "shot_id": "shot-114243-4-145",
+   "game": 114243,
+   "period": 4,
+   "clock": 164.5,
+   "margin": 25,
+   "shooter": 59184,
+   "alt": 59183,
+   "shooter_xy": [
+    -40.4,
+    2.2
+   ],
+   "alt_xy": [
+    -42.4,
+    -4.4
+   ],
+   "ball_xy": [
+    -39.5,
+    -1.5
+   ],
+   "loc_xy": [
+    -40.42097276902887,
+    2.247567564796588
+   ],
+   "taken_q": 26.731,
+   "best_q": 100.33,
+   "regret": 73.6,
+   "d_hoop_shooter": 2.3,
+   "d_hoop_alt": 4.7,
+   "pass_len": 4.1,
+   "def_to_alt": 9.5,
+   "def_to_lane": 6.1,
+   "reachable": true,
+   "ball_to_shooter": 3.9,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-114243-4-133",
+   "game": 114243,
+   "period": 4,
+   "clock": 334.3,
+   "margin": 21,
+   "shooter": 59221,
+   "alt": 28648,
+   "shooter_xy": [
+    -43.0,
+    -0.5
+   ],
+   "alt_xy": [
+    -42.6,
+    6.9
+   ],
+   "ball_xy": [
+    -42.2,
+    1.0
+   ],
+   "loc_xy": [
+    -43.00976049868799,
+    -0.4762364184764079
+   ],
+   "taken_q": 13.568,
+   "best_q": 72.025,
+   "regret": 58.457,
+   "d_hoop_shooter": 2.3,
+   "d_hoop_alt": 7.1,
+   "pass_len": 5.9,
+   "def_to_alt": 7.9,
+   "def_to_lane": 4.1,
+   "reachable": true,
+   "ball_to_shooter": 1.7,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-188630-1-29",
+   "game": 188630,
+   "period": 1,
+   "clock": 50.0,
+   "margin": 7,
+   "shooter": 59162,
+   "alt": 34962,
+   "shooter_xy": [
+    -43.7,
+    -6.1
+   ],
+   "alt_xy": [
+    -37.9,
+    -0.6
+   ],
+   "ball_xy": [
+    -41.4,
+    -3.6
+   ],
+   "loc_xy": [
+    -43.65054954068241,
+    -6.084291953740157
+   ],
+   "taken_q": 15.382,
+   "best_q": 73.014,
+   "regret": 57.632,
+   "d_hoop_shooter": 6.7,
+   "d_hoop_alt": 2.9,
+   "pass_len": 4.5,
+   "def_to_alt": 4.9,
+   "def_to_lane": 3.6,
+   "reachable": true,
+   "ball_to_shooter": 3.4,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-114099-2-55",
+   "game": 114099,
+   "period": 2,
+   "clock": 335.9,
+   "margin": 3,
+   "shooter": 18363,
+   "alt": 59132,
+   "shooter_xy": [
+    -43.4,
+    22.8
+   ],
+   "alt_xy": [
+    -43.1,
+    -2.3
+   ],
+   "ball_xy": [
+    -42.5,
+    22.9
+   ],
+   "loc_xy": [
+    -43.37372867454071,
+    22.824905675853017
+   ],
+   "taken_q": 39.988,
+   "best_q": 97.45,
+   "regret": 57.462,
+   "d_hoop_shooter": 23.0,
+   "d_hoop_alt": 3.3,
+   "pass_len": 25.2,
+   "def_to_alt": 8.5,
+   "def_to_lane": 5.1,
+   "reachable": true,
+   "ball_to_shooter": 0.9,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-178442-1-31",
+   "game": 178442,
+   "period": 1,
+   "clock": 64.3,
+   "margin": 6,
+   "shooter": 35821,
+   "alt": 35376,
+   "shooter_xy": [
+    -38.6,
+    22.9
+   ],
+   "alt_xy": [
+    -41.3,
+    1.9
+   ],
+   "ball_xy": [
+    -37.9,
+    23.2
+   ],
+   "loc_xy": [
+    -38.61138451443579,
+    22.94793717191602
+   ],
+   "taken_q": 48.09,
+   "best_q": 97.549,
+   "regret": 49.459,
+   "d_hoop_shooter": 23.0,
+   "d_hoop_alt": 2.0,
+   "pass_len": 21.5,
+   "def_to_alt": 4.6,
+   "def_to_lane": 4.6,
+   "reachable": true,
+   "ball_to_shooter": 0.7,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-179612-3-104",
+   "game": 179612,
+   "period": 3,
+   "clock": 40.0,
+   "margin": 7,
+   "shooter": 22729,
+   "alt": 59126,
+   "shooter_xy": [
+    -10.7,
+    2.5
+   ],
+   "alt_xy": [
+    -38.9,
+    -7.6
+   ],
+   "ball_xy": [
+    -9.9,
+    0.1
+   ],
+   "loc_xy": [
+    -10.669137549212715,
+    2.514456200787061
+   ],
+   "taken_q": 19.336,
+   "best_q": 63.109,
+   "regret": 43.773,
+   "d_hoop_shooter": 30.2,
+   "d_hoop_alt": 7.8,
+   "pass_len": 29.9,
+   "def_to_alt": 9.0,
+   "def_to_lane": 4.4,
+   "reachable": true,
+   "ball_to_shooter": 2.5,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-188630-2-63",
+   "game": 188630,
+   "period": 2,
+   "clock": 53.5,
+   "margin": 15,
+   "shooter": 59157,
+   "alt": 32336,
+   "shooter_xy": [
+    -38.9,
+    4.1
+   ],
+   "alt_xy": [
+    -41.0,
+    0.2
+   ],
+   "ball_xy": [
+    -39.5,
+    -0.1
+   ],
+   "loc_xy": [
+    -38.893331692913385,
+    4.060680159120735
+   ],
+   "taken_q": 35.044,
+   "best_q": 78.482,
+   "regret": 43.438,
+   "d_hoop_shooter": 4.5,
+   "d_hoop_alt": 0.3,
+   "pass_len": 1.4,
+   "def_to_alt": 3.7,
+   "def_to_lane": 3.6,
+   "reachable": true,
+   "ball_to_shooter": 4.2,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-114234-4-116",
+   "game": 114234,
+   "period": 4,
+   "clock": 471.2,
+   "margin": 4,
+   "shooter": 59106,
+   "alt": 59107,
+   "shooter_xy": [
+    -41.2,
+    3.9
+   ],
+   "alt_xy": [
+    -39.2,
+    -3.8
+   ],
+   "ball_xy": [
+    -39.7,
+    1.1
+   ],
+   "loc_xy": [
+    -41.18991961942248,
+    3.8959973753279966
+   ],
+   "taken_q": 49.49,
+   "best_q": 91.304,
+   "regret": 41.814,
+   "d_hoop_shooter": 3.9,
+   "d_hoop_alt": 4.1,
+   "pass_len": 5.0,
+   "def_to_alt": 6.4,
+   "def_to_lane": 3.2,
+   "reachable": true,
+   "ball_to_shooter": 3.2,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-184439-1-5",
+   "game": 184439,
+   "period": 1,
+   "clock": 512.5,
+   "margin": 3,
+   "shooter": 59117,
+   "alt": 34854,
+   "shooter_xy": [
+    -40.3,
+    -1.0
+   ],
+   "alt_xy": [
+    -36.8,
+    -22.5
+   ],
+   "ball_xy": [
+    -40.4,
+    0.7
+   ],
+   "loc_xy": [
+    -40.34920439632547,
+    -1.0076407685367106
+   ],
+   "taken_q": 4.529,
+   "best_q": 42.476,
+   "regret": 37.947,
+   "d_hoop_shooter": 1.1,
+   "d_hoop_alt": 22.9,
+   "pass_len": 23.5,
+   "def_to_alt": 8.2,
+   "def_to_lane": 2.0,
+   "reachable": true,
+   "ball_to_shooter": 1.7,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-184439-4-138",
+   "game": 184439,
+   "period": 4,
+   "clock": 20.7,
+   "margin": 5,
+   "shooter": 59174,
+   "alt": 34919,
+   "shooter_xy": [
+    -20.4,
+    18.9
+   ],
+   "alt_xy": [
+    -23.4,
+    -7.7
+   ],
+   "ball_xy": [
+    -19.8,
+    18.6
+   ],
+   "loc_xy": [
+    -20.37196522309711,
+    18.877645177165356
+   ],
+   "taken_q": 14.127,
+   "best_q": 46.448,
+   "regret": 32.32,
+   "d_hoop_shooter": 27.8,
+   "d_hoop_alt": 18.9,
+   "pass_len": 26.6,
+   "def_to_alt": 8.2,
+   "def_to_lane": 3.7,
+   "reachable": true,
+   "ball_to_shooter": 0.7,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-188630-2-62",
+   "game": 188630,
+   "period": 2,
+   "clock": 54.4,
+   "margin": 15,
+   "shooter": 32336,
+   "alt": 59156,
+   "shooter_xy": [
+    -38.2,
+    -1.1
+   ],
+   "alt_xy": [
+    -39.1,
+    -6.3
+   ],
+   "ball_xy": [
+    -39.0,
+    -2.1
+   ],
+   "loc_xy": [
+    -38.16026902887139,
+    -1.117055497457349
+   ],
+   "taken_q": 25.561,
+   "best_q": 57.189,
+   "regret": 31.628,
+   "d_hoop_shooter": 2.8,
+   "d_hoop_alt": 6.5,
+   "pass_len": 4.2,
+   "def_to_alt": 4.7,
+   "def_to_lane": 2.6,
+   "reachable": true,
+   "ball_to_shooter": 1.3,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-114243-3-88",
+   "game": 114243,
+   "period": 3,
+   "clock": 403.5,
+   "margin": 11,
+   "shooter": 25271,
+   "alt": 28247,
+   "shooter_xy": [
+    -41.7,
+    5.8
+   ],
+   "alt_xy": [
+    -42.5,
+    9.1
+   ],
+   "ball_xy": [
+    -38.9,
+    9.3
+   ],
+   "loc_xy": [
+    -41.7179297900255,
+    5.8158013451450445
+   ],
+   "taken_q": 15.948,
+   "best_q": 45.882,
+   "regret": 29.934,
+   "d_hoop_shooter": 5.9,
+   "d_hoop_alt": 9.2,
+   "pass_len": 3.6,
+   "def_to_alt": 5.0,
+   "def_to_lane": 2.0,
+   "reachable": true,
+   "ball_to_shooter": 4.5,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-188630-3-69",
+   "game": 188630,
+   "period": 3,
+   "clock": 492.4,
+   "margin": 14,
+   "shooter": 59163,
+   "alt": 59160,
+   "shooter_xy": [
+    -16.1,
+    1.3
+   ],
+   "alt_xy": [
+    -34.3,
+    -19.9
+   ],
+   "ball_xy": [
+    -15.1,
+    0.7
+   ],
+   "loc_xy": [
+    -16.083804954068242,
+    1.2823790702919948
+   ],
+   "taken_q": 22.891,
+   "best_q": 52.257,
+   "regret": 29.366,
+   "d_hoop_shooter": 24.7,
+   "d_hoop_alt": 20.9,
+   "pass_len": 28.2,
+   "def_to_alt": 10.6,
+   "def_to_lane": 3.5,
+   "reachable": true,
+   "ball_to_shooter": 1.2,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-179612-4-141",
+   "game": 179612,
+   "period": 4,
+   "clock": 37.0,
+   "margin": 8,
+   "shooter": 22729,
+   "alt": 59127,
+   "shooter_xy": [
+    -19.4,
+    5.5
+   ],
+   "alt_xy": [
+    -35.0,
+    5.8
+   ],
+   "ball_xy": [
+    -18.2,
+    4.1
+   ],
+   "loc_xy": [
+    -19.092762453041612,
+    5.525589140213912
+   ],
+   "taken_q": 12.025,
+   "best_q": 41.178,
+   "regret": 29.154,
+   "d_hoop_shooter": 22.1,
+   "d_hoop_alt": 8.2,
+   "pass_len": 16.9,
+   "def_to_alt": 3.9,
+   "def_to_lane": 3.3,
+   "reachable": true,
+   "ball_to_shooter": 1.8,
+   "shooter_to_loc": 0.3
+  },
+  {
+   "shot_id": "shot-114099-4-149",
+   "game": 114099,
+   "period": 4,
+   "clock": 11.6,
+   "margin": 4,
+   "shooter": 59134,
+   "alt": 22895,
+   "shooter_xy": [
+    -17.7,
+    -6.4
+   ],
+   "alt_xy": [
+    -37.0,
+    -22.3
+   ],
+   "ball_xy": [
+    -18.0,
+    -8.3
+   ],
+   "loc_xy": [
+    -17.667835465879264,
+    -6.419424622703412
+   ],
+   "taken_q": 12.734,
+   "best_q": 40.083,
+   "regret": 27.349,
+   "d_hoop_shooter": 24.0,
+   "d_hoop_alt": 22.6,
+   "pass_len": 23.5,
+   "def_to_alt": 6.6,
+   "def_to_lane": 1.2,
+   "reachable": true,
+   "ball_to_shooter": 1.9,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-178442-1-1",
+   "game": 178442,
+   "period": 1,
+   "clock": 558.0,
+   "margin": 3,
+   "shooter": 23056,
+   "alt": 35376,
+   "shooter_xy": [
+    -23.6,
+    -14.8
+   ],
+   "alt_xy": [
+    -35.2,
+    -22.8
+   ],
+   "ball_xy": [
+    -22.0,
+    -16.8
+   ],
+   "loc_xy": [
+    -23.6451156496063,
+    -14.77659530839895
+   ],
+   "taken_q": 17.75,
+   "best_q": 45.054,
+   "regret": 27.304,
+   "d_hoop_shooter": 22.6,
+   "d_hoop_alt": 23.4,
+   "pass_len": 14.5,
+   "def_to_alt": 8.8,
+   "def_to_lane": 3.5,
+   "reachable": true,
+   "ball_to_shooter": 2.6,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-188630-2-47",
+   "game": 188630,
+   "period": 2,
+   "clock": 332.8,
+   "margin": 14,
+   "shooter": 59160,
+   "alt": 59290,
+   "shooter_xy": [
+    -39.8,
+    -5.2
+   ],
+   "alt_xy": [
+    -32.5,
+    3.9
+   ],
+   "ball_xy": [
+    -40.5,
+    -4.5
+   ],
+   "loc_xy": [
+    -39.80581528871391,
+    -5.206410966207349
+   ],
+   "taken_q": 27.89,
+   "best_q": 55.165,
+   "regret": 27.275,
+   "d_hoop_shooter": 5.3,
+   "d_hoop_alt": 9.1,
+   "pass_len": 11.6,
+   "def_to_alt": 8.2,
+   "def_to_lane": 1.2,
+   "reachable": true,
+   "ball_to_shooter": 1.0,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-114243-3-83",
+   "game": 114243,
+   "period": 3,
+   "clock": 469.7,
+   "margin": 14,
+   "shooter": 35806,
+   "alt": 18503,
+   "shooter_xy": [
+    -34.7,
+    2.1
+   ],
+   "alt_xy": [
+    -28.5,
+    -1.3
+   ],
+   "ball_xy": [
+    -34.2,
+    0.4
+   ],
+   "loc_xy": [
+    -34.71538713910768,
+    2.1482452632873943
+   ],
+   "taken_q": 24.491,
+   "best_q": 51.52,
+   "regret": 27.028,
+   "d_hoop_shooter": 6.4,
+   "d_hoop_alt": 12.3,
+   "pass_len": 5.9,
+   "def_to_alt": 7.4,
+   "def_to_lane": 2.6,
+   "reachable": true,
+   "ball_to_shooter": 1.8,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-184439-4-140",
+   "game": 184439,
+   "period": 4,
+   "clock": 12.4,
+   "margin": 7,
+   "shooter": 25431,
+   "alt": 59175,
+   "shooter_xy": [
+    -18.3,
+    -4.3
+   ],
+   "alt_xy": [
+    -17.8,
+    11.5
+   ],
+   "ball_xy": [
+    -17.9,
+    -7.8
+   ],
+   "loc_xy": [
+    -18.329129757218187,
+    -4.272140542978327
+   ],
+   "taken_q": 13.758,
+   "best_q": 40.659,
+   "regret": 26.901,
+   "d_hoop_shooter": 22.8,
+   "d_hoop_alt": 25.7,
+   "pass_len": 19.3,
+   "def_to_alt": 8.5,
+   "def_to_lane": 3.4,
+   "reachable": true,
+   "ball_to_shooter": 3.6,
+   "shooter_to_loc": 0.0
+  },
+  {
+   "shot_id": "shot-184439-2-44",
+   "game": 184439,
+   "period": 2,
+   "clock": 399.2,
+   "margin": 9,
+   "shooter": 59119,
+   "alt": 59121,
+   "shooter_xy": [
+    -37.9,
+    -1.4
+   ],
+   "alt_xy": [
+    -37.6,
+    -22.6
+   ],
+   "ball_xy": [
+    -38.7,
+    -0.9
+   ],
+   "loc_xy": [
+    -37.88344816272966,
+    -1.3953181389435696
+   ],
+   "taken_q": 22.554,
+   "best_q": 49.063,
+   "regret": 26.509,
+   "d_hoop_shooter": 3.2,
+   "d_hoop_alt": 22.8,
+   "pass_len": 21.7,
+   "def_to_alt": 13.5,
+   "def_to_lane": 3.1,
+   "reachable": true,
+   "ball_to_shooter": 0.9,
+   "shooter_to_loc": 0.0
+  }
+ ],
+ "global": {
+  "n": 1060,
+  "best_alts_out_of_bounds": 0,
+  "best_available_quality_max": 100.3303607197249,
+  "mean_regret_all": 3.5234677181601146,
+  "mean_regret_excl_alt_within_6ft_of_hoop": 4.110439419191051,
+  "share_regret_gt0_alt_within_6ft_of_hoop": 0.06611570247933884,
+  "top20_alt_within_8ft_of_hoop": 9,
+  "top20_alt_def_dist_min": 3.658844879248497,
+  "ball_to_shooter_ft": {
+   "median": 1.3813100929768254,
+   "p95": 3.314917544981545,
+   "gt3": 0.06886792452830189,
+   "gt6": 0.008490566037735849
+  },
+  "shooter_to_event_loc_ft": {
+   "median": 0.0,
+   "p95": 0.3404999999999999,
+   "gt3": 0.0
+  },
+  "offense_positions_oob": 9,
+  "defense_positions_oob": 3,
+  "shooters_in_defensive_half": 5,
+  "share_regret_gt0": 0.3424528301886792,
+  "share_alt_under_hoop(<4ft)_among_regret>0": 0.0440771349862259,
+  "share_alt_behind_baseline_among_regret>0": 0.05234159779614325,
+  "spearman_regret_vs": {
+   "taken_q": -0.43813516812744735,
+   "pred_taken": -0.29880443045368615,
+   "d_hoop_alt": 0.3022033984835415,
+   "pass_len": 0.7856795181739452,
+   "def_to_alt": 0.5141902159896743,
+   "n_reach": 0.5427993121487308,
+   "ball_to_shooter": 0.03434107476942098
+  }
+ }
+}

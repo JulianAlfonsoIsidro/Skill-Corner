@@ -1,0 +1,51 @@
+training funnel: all shots = 1459
+training funnel: usable chance = 1366
+training funnel: not fouled = 1234
+training funnel: drop: null shotQuality = 21
+training funnel: shotQuality present = 1213
+training funnel: drop: dead_time = 0
+training funnel: drop: short_roster = 0
+training funnel: drop: no_ball = 0
+training funnel: drop: missing = 0
+training funnel: drop: shooter_not_in_frame = 0
+training funnel: drop: shooter_not_detected_or_pred_error = 153
+training funnel: training rows = 1060
+C:\Users\julia\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\Users\julia\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+CV: MAE=8.0939 RMSE=12.0153 R2=0.5660
+all shots: 1459
+usable chance: 1366
+not fouled: 1234
+drop: null shotQuality: 21
+shotQuality present: 1213
+drop: dead_time: 0
+drop: short_roster: 0
+drop: no_ball: 0
+drop: missing: 0
+drop: shooter_not_in_frame: 0
+drop: shooter_not_detected_or_pred_error: 153
+training rows: 1060
+drop: shooter_not_detected: 74
+drop: shooter_pred_error: 79
+drop: shooter_not_in_frame: 0
+teammates skipped: not_detected: 248
+teammates skipped: pred_error: 48
+regret drop: shooter_gate: 153
+regret rows exported: 1060
+model: {'mae': 8.093857652737059, 'rmse': 12.015302059283902, 'r2': 0.5659602978449593, 'folds': 5}
+clutch<=5: n=72 diff=0.662486529637953 ci=[-0.9985309451676395, 2.5259694373169714] p=0.47170565886822635
+clutch<=6: n=81 diff=0.5963974299634138 ci=[-0.9425826364866176, 2.308342441160829] p=0.4911017796440712
+clutch<=10: n=115 diff=0.9553242444679575 ci=[-0.4565587429819895, 2.4331481854219223] p=0.19996000799840033

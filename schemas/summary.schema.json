@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "summary.json",
+  "description": "Group-level results (requirements R7.3). Numbers that can be NaN in Python (empty groups) are exported as null.",
+  "type": "object",
+  "required": ["funnel", "model", "clutch", "sensitivity", "params"],
+  "properties": {
+    "funnel": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "n"],
+        "properties": {
+          "stage": { "type": "string" },
+          "n": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["mae", "rmse", "r2", "folds"],
+      "properties": {
+        "mae": { "type": "number" },
+        "rmse": { "type": "number" },
+        "r2": { "type": "number" },
+        "folds": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "clutch": { "$ref": "#/definitions/clutchTable" },
+    "sensitivity": {
+      "type": "object",
+      "required": ["margin_bands", "lane_radius"],
+      "properties": {
+        "margin_bands": { "$ref": "#/definitions/clutchTable" },
+        "lane_radius": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["lane_radius", "n_shots", "mean_regret", "share_regret_gt0", "clutch"],
+            "properties": {
+              "lane_radius": { "type": "number", "exclusiveMinimum": 0 },
+              "n_shots": { "type": "integer", "minimum": 0 },
+              "mean_regret": { "$ref": "#/definitions/nullableNumber" },
+              "share_regret_gt0": { "$ref": "#/definitions/nullableNumber" },
+              "clutch": { "$ref": "#/definitions/clutchTable" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "params": {
+      "type": "object",
+      "required": ["lane_radius", "pred_error_max", "max_pass_dist", "seed"],
+      "properties": {
+        "lane_radius": { "type": "number" },
+        "pred_error_max": { "type": "number" },
+        "max_pass_dist": { "type": "number" },
+        "seed": { "type": "integer" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "definitions": {
+    "nullableNumber": { "type": ["number", "null"] },
+    "ci": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": ["number", "null"] }
+    },
+    "cell": {
+      "type": "object",
+      "required": [
+        "n_clutch", "n_non_clutch", "mean_clutch", "ci_clutch", "mean_non_clutch",
+        "ci_non_clutch", "diff", "ci_diff", "perm_p",
+        "share_regret_gt0_clutch", "share_regret_gt0_non_clutch",
+        "share_regret_gt10_clutch", "share_regret_gt10_non_clutch"
+      ],
+      "properties": {
+        "n_clutch": { "type": "integer", "minimum": 0 },
+        "n_non_clutch": { "type": "integer", "minimum": 0 },
+        "mean_clutch": { "$ref": "#/definitions/nullableNumber" },
+        "ci_clutch": { "$ref": "#/definitions/ci" },
+        "mean_non_clutch": { "$ref": "#/definitions/nullableNumber" },
+        "ci_non_clutch": { "$ref": "#/definitions/ci" },
+        "diff": { "$ref": "#/definitions/nullableNumber" },
+        "ci_diff": { "$ref": "#/definitions/ci" },
+        "perm_p": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "share_regret_gt0_clutch": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "share_regret_gt0_non_clutch": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "share_regret_gt10_clutch": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "share_regret_gt10_non_clutch": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "clutchTable": {
+      "type": "object",
+      "required": ["5", "6", "10"],
+      "properties": {
+        "5": { "$ref": "#/definitions/cell" },
+        "6": { "$ref": "#/definitions/cell" },
+        "10": { "$ref": "#/definitions/cell" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

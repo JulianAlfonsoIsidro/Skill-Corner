@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "shots_regret.json",
+  "description": "Array with one row per shot (requirements R7.1, R7.4). regret_raw and predicted_taken_quality are additive columns.",
+  "type": "array",
+  "items": { "$ref": "#/definitions/row" },
+  "definitions": {
+    "id": { "type": ["string", "integer"] },
+    "nullableNumber": { "type": ["number", "null"] },
+    "row": {
+      "type": "object",
+      "required": [
+        "shot_id", "game_id", "chance_id", "period", "game_clock", "shot_clock",
+        "shooter_id", "team_id", "location", "three", "outcome", "taken_quality",
+        "best_available_quality", "regret", "best_alt_player_id", "pass_reachable",
+        "margin", "is_clutch", "clutch_margin_band", "regret_raw", "predicted_taken_quality"
+      ],
+      "properties": {
+        "shot_id": { "type": "string", "minLength": 1 },
+        "game_id": { "$ref": "#/definitions/id" },
+        "chance_id": { "$ref": "#/definitions/id" },
+        "period": { "type": "integer", "minimum": 1 },
+        "game_clock": { "type": "number", "minimum": 0 },
+        "shot_clock": { "type": ["number", "null"], "minimum": 0 },
+        "shooter_id": { "$ref": "#/definitions/id" },
+        "team_id": { "$ref": "#/definitions/id" },
+        "location": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          ]
+        },
+        "three": { "type": "boolean" },
+        "outcome": { "type": "boolean" },
+        "taken_quality": { "type": "number" },
+        "best_available_quality": { "type": "number" },
+        "regret": { "type": "number", "minimum": 0 },
+        "best_alt_player_id": { "$ref": "#/definitions/id" },
+        "pass_reachable": { "type": "boolean" },
+        "margin": { "type": ["integer", "null"], "minimum": 0 },
+        "is_clutch": { "type": "boolean" },
+        "clutch_margin_band": { "type": "string", "enum": ["none", "<=5", "<=6", "<=10"] },
+        "regret_raw": { "type": "number" },
+        "predicted_taken_quality": { "type": ["number", "null"] }
+      },
+      "additionalProperties": true
+    }
+  }
+}
