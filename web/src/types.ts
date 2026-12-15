@@ -82,7 +82,14 @@ export interface LaneRadiusSensitivity {
 
 export interface Summary {
   funnel: { stage: string; n: number }[];
-  model: { mae: number; rmse: number; r2: number; folds: number; [k: string]: unknown };
+  model: {
+    mae: number;
+    rmse: number;
+    r2: number;
+    folds: number;
+    low_confidence?: { low_confidence: boolean; reasons?: string[] };
+    [k: string]: unknown;
+  };
   clutch: ClutchTable;
   sensitivity: {
     margin_bands: ClutchTable;

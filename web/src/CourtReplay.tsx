@@ -260,10 +260,17 @@ export default function CourtReplay() {
   }, [shot?.shot_id]);
 
   return (
-    <section aria-label="Court replay" style={{ margin: "1rem 0" }}>
-      <h2>Court replay</h2>
-      {!shot && <p>Select a shot to see the court at release.</p>}
-      {shot && state === "loading" && <p>Loading frame…</p>}
+    <section className="content-card replay-card" aria-label="Court replay">
+      <div className="card-heading">
+        <div>
+          <span className="eyebrow">RELEASE-FRAME BREAKDOWN</span>
+          <h3>Court replay</h3>
+          <p className="card-subtitle">Tracked positions · estimated shot quality</p>
+        </div>
+        {shot && <span className="replay-game-tag">GAME {shot.game_id}</span>}
+      </div>
+      {!shot && <p className="replay-placeholder"><span aria-hidden="true">↖</span> Select a shot in the table to inspect the floor at release.</p>}
+      {shot && state === "loading" && <p className="replay-placeholder">Loading frame…</p>}
       {shot && state === "missing" && <p role="alert">No frame file found for shot {shot.shot_id}.</p>}
       {shot && state === "ready" && frame && <Replay shot={shot} frame={frame} />}
     </section>

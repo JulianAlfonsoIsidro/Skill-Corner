@@ -42,18 +42,25 @@ export default function Filters() {
   );
 
   return (
-    <section aria-label="Filters" style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "flex-start", margin: "0.5rem 0" }}>
-      <label>
+    <section className="filter-panel" aria-label="Filters">
+      <div className="filter-heading">
+        <span className="eyebrow">REFINE THE VIEW</span>
+        <button className="reset-button" type="button" onClick={resetFilters}>
+          Reset filters <span aria-hidden="true">↺</span>
+        </button>
+      </div>
+      <div className="filter-controls">
+      <label className="filter-field filter-toggle">
         <input
           type="checkbox"
           checked={filters.clutchOnly}
           onChange={(e) => setFilters({ clutchOnly: e.target.checked })}
         />{" "}
-        Clutch only
+        <span>Clutch shots only</span>
       </label>
 
-      <label>
-        Margin ≤ {filters.marginBand}{" "}
+      <label className="filter-field margin-field">
+        <span className="filter-label">Clutch margin <strong>≤ {filters.marginBand}</strong></span>
         <input
           type="range"
           min={0}
@@ -64,11 +71,11 @@ export default function Filters() {
           onChange={(e) => setFilters({ marginBand: bands[Number(e.target.value)] })}
           aria-valuetext={`${filters.marginBand} points`}
         />
-        <small> ({bands.join(" / ")})</small>
+        <small>{bands.map((band) => `≤${band}`).join(" · ")}</small>
       </label>
 
-      <label>
-        Game{" "}
+      <label className="filter-field">
+        <span className="filter-label">Game</span>
         <select
           value={filters.gameId === null ? "" : String(filters.gameId)}
           onChange={(e) => setFilters({ gameId: e.target.value === "" ? null : e.target.value })}
@@ -82,8 +89,8 @@ export default function Filters() {
         </select>
       </label>
 
-      <label>
-        Player{" "}
+      <label className="filter-field">
+        <span className="filter-label">Shooter</span>
         <select
           value={filters.playerId === null ? "" : String(filters.playerId)}
           onChange={(e) => setFilters({ playerId: e.target.value === "" ? null : e.target.value })}
@@ -97,17 +104,15 @@ export default function Filters() {
         </select>
       </label>
 
-      <button type="button" onClick={resetFilters}>
-        Reset
-      </button>
-
-      <div aria-live="polite">
-        <strong>{filteredShots.length}</strong> matching shots in {matchCount} game{matchCount === 1 ? "" : "s"}
+      <div className="filter-count" aria-live="polite">
+        <strong>{filteredShots.length.toLocaleString()}</strong>
+        <span>shots<br />across {matchCount} game{matchCount === 1 ? "" : "s"}</span>
         {selectedPlayerN !== null && selectedPlayerN < SMALL_PLAYER_SAMPLE && (
-          <div role="status" style={{ color: "#b45309" }}>
+          <div className="sample-warning" role="status">
             Small sample: this player has only {selectedPlayerN} shot{selectedPlayerN === 1 ? "" : "s"} (&lt; {SMALL_PLAYER_SAMPLE}).
           </div>
         )}
+      </div>
       </div>
     </section>
   );

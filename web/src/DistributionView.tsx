@@ -47,11 +47,13 @@ function Panel({ title, color, values, lo, hi, mean, ci }: PanelProps) {
   const bw = iw / BINS;
   const hasCi = ci !== null && ci[0] !== null && ci[1] !== null;
   return (
-    <figure style={{ margin: 0 }}>
+    <figure className="distribution-panel">
       <figcaption>
-        <strong>{title}</strong> · n = {values.length}
+        <span className={`distribution-dot ${title === "Clutch" ? "dot-clutch" : "dot-nonclutch"}`} />
+        <strong>{title}</strong>
+        <span className="distribution-n">n = {values.length.toLocaleString()}</span>
       </figcaption>
-      <svg width={W} height={H} role="img" aria-label={`Regret distribution, ${title}`}>
+      <svg className="distribution-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Regret distribution, ${title}`}>
         {hasCi && (
           <rect
             data-testid="ci-band"
@@ -80,7 +82,7 @@ function Panel({ title, color, values, lo, hi, mean, ci }: PanelProps) {
         <text x={M.l - 4} y={M.t + 8} fontSize={10} textAnchor="end">{hist.max}</text>
         <text x={M.l - 4} y={M.t + ih} fontSize={10} textAnchor="end">0</text>
       </svg>
-      <div style={{ fontSize: 12 }}>
+      <div className="distribution-caption">
         {hasCi ? (
           <>
             Mean {fmt(mean)}, 95% CI [{fmt(ci![0])}, {fmt(ci![1])}]
@@ -125,27 +127,44 @@ export default function DistributionView() {
   const cell = summary?.clutch[filters.marginBand];
   // CI band only when the view matches the population summarised by the pipeline.
   const showBand = !gameFiltered && !!cell;
+  const diff = cell?.diff;
+  const ci = cell?.ci_diff;
+  const pValue = cell?.perm_p;
 
   return (
-    <section aria-label="Regret distribution" style={{ margin: "1rem 0" }}>
-      <h2>Regret distribution: clutch vs non-clutch (margin ≤ {filters.marginBand})</h2>
+    <section className="content-card distribution-card" aria-label="Regret distribution">
+      <div className="card-heading">
+        <div>
+          <span className="eyebrow">GROUP COMPARISON</span>
+          <h3>Regret distribution</h3>
+          <p className="card-subtitle">Clutch vs. non-clutch · margin ≤ {filters.marginBand}</p>
+        </div>
+        {showBand && diff !== null && diff !== undefined && (
+          <div className="difference-chip">
+            <span>MEAN DIFFERENCE</span>
+            <strong className={diff >= 0 ? "value-warm" : "value-cool"}>
+              {diff > 0 ? "+" : ""}{diff.toFixed(2)}
+            </strong>
+          </div>
+        )}
+      </div>
       {clutch.length < SMALL_CLUTCH_SAMPLE && (
-        <div role="alert" style={{ color: "#b45309" }}>
+        <div className="inline-warning" role="alert">
           Small sample: the clutch group has only {clutch.length} shot{clutch.length === 1 ? "" : "s"} (&lt; {SMALL_CLUTCH_SAMPLE}).
           Treat differences as exploratory.
         </div>
       )}
       {!showBand && (
-        <div role="status" style={{ color: "#555" }}>
+        <div className="inline-note" role="status">
           The bootstrap CI band is not available for filtered selections (game filter active).
         </div>
       )}
       {playerFiltered && (
-        <div role="status" style={{ color: "#555" }}>
+        <div className="inline-note" role="status">
           The player filter does not apply to this view; clutch aggregates are not reported per player.
         </div>
       )}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "1.5rem" }}>
+      <div className="distribution-grid">
         <Panel
           title="Clutch"
           color="#d9480f"
@@ -165,7 +184,17 @@ export default function DistributionView() {
           ci={showBand ? cell!.ci_non_clutch : null}
         />
       </div>
-      {unfiltered && <small>CI band: bootstrap percentile 95% CI computed by the pipeline (summary.json).</small>}
+      {showBand && ci && ci[0] !== null && ci[1] !== null && (
+        <div className="comparison-footer">
+          <span>
+            95% CI for difference: <strong>[{ci[0].toFixed(2)}, {ci[1].toFixed(2)}]</strong>
+          </span>
+          {pValue !== null && pValue !== undefined && (
+            <span>Permutation p = <strong>{pValue.toFixed(3)}</strong></span>
+          )}
+        </div>
+      )}
+      {unfiltered && <small className="chart-footnote">Band shows the pipeline's bootstrap 95% confidence interval.</small>}
     </section>
   );
 }

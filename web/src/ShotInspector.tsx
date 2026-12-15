@@ -55,33 +55,34 @@ export default function ShotInspector() {
   };
 
   return (
-    <section aria-label="Shot inspector">
-      <h2>Shot inspector</h2>
+    <section className="shot-panel" aria-label="Shot inspector">
+      <div className="section-heading shot-heading">
+        <div>
+          <span className="eyebrow">SHOT-BY-SHOT</span>
+          <h2>Shot inspector</h2>
+        </div>
+        <span className="result-count">{rows.length.toLocaleString()} results · click a row to inspect</span>
+      </div>
       {rows.length === 0 ? (
-        <p>No shots match the current filters.</p>
+        <p className="empty-table">No shots match the current filters.</p>
       ) : (
-        <div style={{ maxHeight: 360, overflow: "auto" }}>
-          <table style={{ borderCollapse: "collapse", width: "100%" }}>
+        <div className="table-scroll">
+          <table className="shot-table">
             <thead>
               <tr>
                 {COLUMNS.map((c) => (
                   <th
                     key={c.key}
-                    onClick={() => onSort(c.key)}
                     aria-sort={
                       c.key === sortKey ? (desc ? "descending" : "ascending") : "none"
                     }
-                    style={{
-                      cursor: "pointer",
-                      position: "sticky",
-                      top: 0,
-                      background: "#eee",
-                      textAlign: "left",
-                      padding: "4px 8px",
-                    }}
                   >
-                    {c.label}
-                    {c.key === sortKey ? (desc ? " ▼" : " ▲") : ""}
+                    <button className="sort-button" type="button" onClick={() => onSort(c.key)}>
+                      {c.label}
+                      <span aria-hidden="true">
+                        {c.key === sortKey ? (desc ? " ↓" : " ↑") : ""}
+                      </span>
+                    </button>
                   </th>
                 ))}
               </tr>
@@ -90,20 +91,26 @@ export default function ShotInspector() {
               {rows.map((s) => (
                 <tr
                   key={s.shot_id}
+                  className={s.shot_id === selectedShotId ? "selected-row" : undefined}
                   onClick={() => selectShot(s.shot_id)}
-                  aria-selected={s.shot_id === selectedShotId}
-                  style={{
-                    cursor: "pointer",
-                    background: s.shot_id === selectedShotId ? "#cde" : undefined,
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      selectShot(s.shot_id);
+                    }
                   }}
+                  tabIndex={0}
+                  aria-selected={s.shot_id === selectedShotId}
                 >
-                  <td style={{ padding: "4px 8px" }}>{String(s.game_id)}</td>
-                  <td style={{ padding: "4px 8px" }}>{s.period}</td>
-                  <td style={{ padding: "4px 8px" }}>{formatClock(s.game_clock)}</td>
-                  <td style={{ padding: "4px 8px" }}>{String(s.shooter_id)}</td>
-                  <td style={{ padding: "4px 8px" }}>{s.taken_quality.toFixed(3)}</td>
-                  <td style={{ padding: "4px 8px" }}>{s.best_available_quality.toFixed(3)}</td>
-                  <td style={{ padding: "4px 8px" }}>{s.regret.toFixed(3)}</td>
+                  <td className="game-cell">{String(s.game_id)}</td>
+                  <td>Q{s.period}</td>
+                  <td>{formatClock(s.game_clock)}</td>
+                  <td>{String(s.shooter_id)}</td>
+                  <td>{s.taken_quality.toFixed(1)}</td>
+                  <td>{s.best_available_quality.toFixed(1)}</td>
+                  <td className={s.regret > 0 ? "regret-cell" : "zero-regret-cell"}>
+                    {s.regret.toFixed(1)}
+                  </td>
                 </tr>
               ))}
             </tbody>
