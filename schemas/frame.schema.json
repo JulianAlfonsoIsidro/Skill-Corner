@@ -16,6 +16,11 @@
           "x": { "type": "number" },
           "y": { "type": "number" },
           "quality": { "type": ["number", "null"] },
+          "predicted_quality": { "type": ["number", "null"] },
+          "quality_interval_90": { "$ref": "#/definitions/nullableInterval" },
+          "quality_interval_95": { "$ref": "#/definitions/nullableInterval" },
+          "probability_beats_taken": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "probability_best_available": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
           "is_shooter": { "type": "boolean" },
           "reachable": { "type": "boolean" }
         },
@@ -38,5 +43,18 @@
     "ball": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
     "hoop": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "definitions": {
+    "nullableInterval": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        }
+      ]
+    }
+  }
 }

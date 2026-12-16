@@ -26,6 +26,10 @@ export interface ShotRow {
   clutch_margin_band: MarginBand;
   regret_raw: number;
   predicted_taken_quality: number | null;
+  regret_interval_90?: [number, number];
+  regret_interval_95?: [number, number];
+  probability_positive_regret?: number;
+  uncertainty_draws?: number;
 }
 
 /** exports/frames/{shot_id}.json */
@@ -34,6 +38,11 @@ export interface FrameOffense {
   x: number;
   y: number;
   quality: number | null;
+  predicted_quality?: number | null;
+  quality_interval_90?: [number, number] | null;
+  quality_interval_95?: [number, number] | null;
+  probability_beats_taken?: number | null;
+  probability_best_available?: number | null;
   is_shooter: boolean;
   reachable: boolean;
 }
@@ -88,6 +97,22 @@ export interface Summary {
     r2: number;
     folds: number;
     low_confidence?: { low_confidence: boolean; reasons?: string[] };
+    uncertainty?: {
+      method: string;
+      calibration_games: number;
+      calibration_shots: number;
+      calibration_population?: string;
+      counterfactual_transferability?: string;
+      regret_interval_validation?: string;
+      regret_draws: number;
+      regret_residual_sampling?: string;
+      quality_bounds?: [number, number];
+      coverage: Record<string, {
+        nominal_coverage: number;
+        observed_coverage: number;
+        mean_width: number;
+      }>;
+    };
     [k: string]: unknown;
   };
   clutch: ClutchTable;

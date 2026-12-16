@@ -1,3 +1,5 @@
+import pytest
+
 from src import config
 from src.loader import Frame, PlayerPos
 from src.regret import GateCounters, score_shot
@@ -81,3 +83,16 @@ def test_sensitivity_variant_uses_predicted_shooter():
     r = score_shot(f, True, 1, 0.99, stub)
     assert r["regret"] == 0.0
     assert r["regret_pred"] > 0.0  # teammate 2 beats shooter's predicted 0.79
+
+
+def test_uncertainty_is_attached_to_player_estimates_and_regret():
+    f = make(base_offense(), FAR_DEF, (-20.0, 0.0))
+    r = score_shot(f, True, 1, 0.30, stub, calibration_residuals=[-0.1, 0.0, 0.1],
+                   uncertainty_draws=500, uncertainty_seed=11)
+    assert len(r["regret_interval_90"]) == 2
+    assert r["regret_interval_90"][0] <= r["regret_interval_90"][1]
+    assert 0.0 <= r["probability_positive_regret"] <= 1.0
+    shooter = next(p for p in r["offense"] if p["is_shooter"])
+    assert len(shooter["quality_interval_90"]) == 2
+    assert shooter["predicted_quality"] == r["predicted_taken_quality"]
+    assert sum(p["probability_best_available"] or 0.0 for p in r["offense"]) == pytest.approx(1.0)

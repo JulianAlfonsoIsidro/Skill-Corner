@@ -117,6 +117,11 @@ export default function App() {
           <span>
             <strong>Interpret with care.</strong> Individual regret estimates are noisy; this
             dashboard is designed for group-level comparisons, not player judgments.
+            {summary.model.uncertainty && (
+              <> Prediction-range coverage is measured on held-out shooter shots, not hypothetical
+                teammate positions. Regret probabilities use an independence approximation and
+                are not calibrated decision guarantees.</>
+            )}
           </span>
         </aside>
       )}

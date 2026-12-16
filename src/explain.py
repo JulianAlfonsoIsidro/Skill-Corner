@@ -91,6 +91,8 @@ def save_model(model, out_dir: Path | str = config.MODELS, n_train: int | None =
     }
     if metrics is not None:
         meta["cv_metrics"] = {k: metrics[k] for k in ("mae", "rmse", "r2", "folds") if k in metrics}
+        if "uncertainty" in metrics:
+            meta["cv_metrics"]["uncertainty"] = metrics["uncertainty"]
     (out_dir / FEATURES_FILE).write_text(json.dumps(meta, indent=2), encoding="utf-8")
     return path
 

@@ -18,7 +18,7 @@ const COLUMNS: { key: SortKey; label: string }[] = [
   { key: "shooter_id", label: "Shooter" },
   { key: "taken_quality", label: "Taken quality" },
   { key: "best_available_quality", label: "Best available" },
-  { key: "regret", label: "Regret" },
+  { key: "regret", label: "Regret / 90% range" },
 ];
 
 export function formatClock(sec: number): string {
@@ -108,8 +108,23 @@ export default function ShotInspector() {
                   <td>{String(s.shooter_id)}</td>
                   <td>{s.taken_quality.toFixed(1)}</td>
                   <td>{s.best_available_quality.toFixed(1)}</td>
-                  <td className={s.regret > 0 ? "regret-cell" : "zero-regret-cell"}>
-                    {s.regret.toFixed(1)}
+                  <td
+                    className={s.regret > 0 ? "regret-cell" : "zero-regret-cell"}
+                    title={s.probability_positive_regret === undefined
+                      ? undefined
+                      : `Estimated probability regret is positive: ${(s.probability_positive_regret * 100).toFixed(1)}%`}
+                  >
+                    <span>{s.regret.toFixed(1)}</span>
+                    {s.regret_interval_90 && (
+                      <small className="regret-interval">
+                        [{s.regret_interval_90[0].toFixed(1)}, {s.regret_interval_90[1].toFixed(1)}]
+                      </small>
+                    )}
+                    {s.probability_positive_regret !== undefined && (
+                      <small className="regret-probability">
+                        P(regret &gt; 0) {(s.probability_positive_regret * 100).toFixed(0)}%
+                      </small>
+                    )}
                   </td>
                 </tr>
               ))}

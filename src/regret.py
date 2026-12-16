@@ -122,8 +122,10 @@ def tracking_gate(frame: Frame, offense_is_home: bool, shooter_id: int,
 # The clip is kept explicit so the metric stays non-negative if the baseline changes.
 # ---------------------------------------------------------------------------
 import math as _math
+import zlib as _zlib
 
 from . import features as _features
+from . import uncertainty as _uncertainty
 
 
 def _canon(pid, aliases):
@@ -136,7 +138,10 @@ def score_shot(nframe: Frame, offense_is_home: bool, shooter_id: int, taken_qual
                pred_error_max: float = config.PRED_ERROR_MAX,
                lane_radius: float = config.LANE_RADIUS,
                max_pass_dist: float = config.MAX_PASS_DIST,
-               hoop_xy=config.HOOP_XY) -> dict | None:
+               hoop_xy=config.HOOP_XY,
+               calibration_residuals=None,
+               uncertainty_draws: int = _uncertainty.DEFAULT_DRAWS,
+               uncertainty_seed: int = config.SEED) -> dict | None:
     """Score the 5 offensive players on a NORMALISED release frame.
 
     predict_fn: list[dict of FEATURE_NAMES] -> sequence of predicted qualities (it must be
@@ -186,16 +191,45 @@ def score_shot(nframe: Frame, offense_is_home: bool, shooter_id: int, taken_qual
     regret_raw = best_q - float(taken_quality)
     regret_raw_pred = best_q_pred - pred_taken
 
+    quality_intervals = {}
+    if calibration_residuals is not None:
+        for pid in scored:
+            quality_intervals[pid] = {
+                "quality_interval_90": _uncertainty.prediction_interval(
+                    preds[pid], calibration_residuals, 0.90),
+                "quality_interval_95": _uncertainty.prediction_interval(
+                    preds[pid], calibration_residuals, 0.95),
+            }
+
+    teammate_predictions = {pid: preds[pid] for pid in scored if pid != shooter_id}
+    shot_uncertainty = None
+    if calibration_residuals is not None:
+        shot_uncertainty = _uncertainty.regret_uncertainty(
+            float(taken_quality), teammate_predictions, calibration_residuals,
+            uncertainty_draws, uncertainty_seed)
+
     offense = []
     for pid, p in off.items():
         if pid == shooter_id:
             q = float(taken_quality)
         else:
             q = preds.get(pid)  # None when not scored
-        offense.append({"player_id": _canon(pid, aliases), "x": p.x, "y": p.y, "quality": q,
-                        "is_shooter": pid == shooter_id, "reachable": bool(reach[pid])})
+        player = {"player_id": _canon(pid, aliases), "x": p.x, "y": p.y, "quality": q,
+                  "is_shooter": pid == shooter_id, "reachable": bool(reach[pid])}
+        player["predicted_quality"] = preds.get(pid)
+        player.update(quality_intervals.get(pid, {}))
+        player["probability_beats_taken"] = (
+            shot_uncertainty["probability_beats_taken"].get(pid) if shot_uncertainty else None)
+        if shot_uncertainty is None:
+            player["probability_best_available"] = None
+        elif pid == shooter_id:
+            player["probability_best_available"] = shot_uncertainty["shooter_probability_best"]
+        else:
+            player["probability_best_available"] = shot_uncertainty[
+                "probability_best_available"].get(pid)
+        offense.append(player)
     defense = [{"player_id": _canon(pid, aliases), "x": d.x, "y": d.y} for pid, d in dfn.items()]
-    return {
+    result = {
         "taken_quality": float(taken_quality),
         "predicted_taken_quality": pred_taken,
         "best_available_quality": best_q,
@@ -210,6 +244,14 @@ def score_shot(nframe: Frame, offense_is_home: bool, shooter_id: int, taken_qual
         "offense": offense, "defense": defense,
         "ball": [nframe.ball_xy[0], nframe.ball_xy[1]], "hoop": [hoop_xy[0], hoop_xy[1]],
     }
+    if shot_uncertainty is not None:
+        result.update({
+            "regret_interval_90": shot_uncertainty["regret_interval_90"],
+            "regret_interval_95": shot_uncertainty["regret_interval_95"],
+            "probability_positive_regret": shot_uncertainty["probability_positive_regret"],
+            "uncertainty_draws": shot_uncertainty["draws"],
+        })
+    return result
 
 
 def regret_for_game(game_df, frames: dict, flips: dict, predict_fn, aliases=None,
@@ -226,10 +268,13 @@ def regret_for_game(game_df, frames: dict, flips: dict, predict_fn, aliases=None
         if frame is None:
             drops[reason] = drops.get(reason, 0) + 1
             continue
+        score_kw = dict(kw)
+        if "uncertainty_seed" in score_kw:
+            score_kw["uncertainty_seed"] += _zlib.crc32(str(r.shot_id).encode("utf-8"))
         nf = loader.normalised_frame_for_shot(
             frame, {"offTeamId": r.event_off_team_id, "period": r.period}, flips)
         res = score_shot(nf, bool(r.off_is_home), r.shooter_id_raw, r.shot_quality,
-                         predict_fn, aliases, counters, **kw)
+                         predict_fn, aliases, counters, **score_kw)
         if res is None:
             reason = "shooter_gate"
             drops[reason] = drops.get(reason, 0) + 1
@@ -239,7 +284,8 @@ def regret_for_game(game_df, frames: dict, flips: dict, predict_fn, aliases=None
 
 
 def run_regret(shot_df=None, game_models: dict | None = None, final_model=None,
-               counters: GateCounters | None = None, **kw):
+               counters: GateCounters | None = None,
+               calibration_residuals: dict | None = None, **kw):
     """Score every kept shot. Returns (rows, drops, counters).
 
     game_models: {game_id: fold model that did not see that game} (R4.6); games absent
@@ -265,11 +311,18 @@ def run_regret(shot_df=None, game_models: dict | None = None, final_model=None,
         m = game_models.get(gid, final_model)
         if m is None:
             raise ValueError(f"no model for game {gid}")
+        game_kw = dict(kw)
+        if calibration_residuals is not None:
+            residuals = calibration_residuals.get(gid)
+            if residuals is None:
+                raise ValueError(f"no uncertainty calibration residuals available for game {gid}")
+            game_kw["calibration_residuals"] = residuals
+            game_kw["uncertainty_seed"] = config.SEED + int(gid)
         ev = loader.load_events(gid)
         frames = loader.get_frames(gid, {s["startFrame"] for s in ev["shots"]} | set(g["start_frame"]))
         flips = loader.attack_flip_map(gid, shots=ev["shots"], frames=frames)
         rows, drops = regret_for_game(
-            g, frames, flips, lambda fs, m=m: model_mod.predict(m, fs), aliases, counters, **kw)
+            g, frames, flips, lambda fs, m=m: model_mod.predict(m, fs), aliases, counters, **game_kw)
         all_rows.extend(rows)
         for k, v in drops.items():
             totals[k] = totals.get(k, 0) + v
