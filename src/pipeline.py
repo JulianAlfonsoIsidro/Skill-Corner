@@ -75,7 +75,7 @@ def build_shot_rows(regret_rows: list[dict], shot_df: pd.DataFrame) -> list[dict
         s = meta.loc[(r["game_id"], r["shot_id"])]
         loc = None if pd.isna(s["loc_x"]) else [float(s["loc_x"]), float(s["loc_y"])]
         best = r["best_alt_player_id"]
-        out.append(_native({
+        row = {
             "shot_id": shot_uid(r["game_id"], r["shot_id"]),
             "game_id": r["game_id"],
             "chance_id": s["chance_id"],
@@ -97,7 +97,12 @@ def build_shot_rows(regret_rows: list[dict], shot_df: pd.DataFrame) -> list[dict
             "clutch_margin_band": s["clutch_margin_band"],
             "regret_raw": r["regret_raw"],
             "predicted_taken_quality": r["predicted_taken_quality"],
-        }))
+        }
+        for key in ("regret_interval_90", "regret_interval_95", "probability_positive_regret",
+                    "uncertainty_draws"):
+            if key in r:
+                row[key] = r[key]
+        out.append(_native(row))
     out.sort(key=lambda d: d["shot_id"])
     return out
 
@@ -114,7 +119,8 @@ def build_frame_docs(regret_rows: list[dict]) -> dict[str, dict]:
 
 
 def build_summary(funnel: list[dict], model_metrics: dict, low_conf: dict | None,
-                  regret_df: pd.DataFrame, lane_table: dict, n_boot: int = 5000) -> dict:
+                  regret_df: pd.DataFrame, lane_table: dict, n_boot: int = 5000,
+                  uncertainty_metrics: dict | None = None) -> dict:
     """summary.json (R7.3): funnel, model metrics, clutch tables, sensitivity, params.
 
     regret_df needs regret, regret_pred and clutch_5/6/10 columns (one row per shot).
@@ -127,6 +133,8 @@ def build_summary(funnel: list[dict], model_metrics: dict, low_conf: dict | None
         model["per_fold"] = model_metrics["per_fold"]
     if low_conf is not None:
         model["low_confidence"] = low_conf
+    if uncertainty_metrics is not None:
+        model["uncertainty"] = uncertainty_metrics
     return _native({
         "funnel": funnel,
         "model": model,
@@ -218,18 +226,22 @@ def write_exports(shots_rows: list[dict], frame_docs: dict[str, dict], summary: 
 def run(export_dir: Path | str = config.EXPORTS, model_dir: Path | str = config.MODELS,
         n_boot: int = 5000, radii=None, save_model: bool = True) -> dict:
     """Full pipeline. Returns the summary dict."""
-    from . import explain, model as model_mod, regret, shots, stats, training_table, validation
+    from . import explain, model as model_mod, regret, shots, stats, training_table, uncertainty, validation
 
     radii = tuple(radii) if radii is not None else stats.LANE_RADII
 
     shot_df, _, _ = shots.build_shot_table()                                   # 1
     table, tr_funnel = training_table.build_training_table(shot_df)           # 2, 3
     oof, metrics, game_models = model_mod.cross_validate_with_models(table, seed=config.SEED)
+    calibration_residuals = uncertainty.calibration_residuals_by_game(table, config.SEED)
+    uncertainty_metrics = uncertainty.cross_fitted_calibration_report(oof, calibration_residuals)
+    metrics["uncertainty"] = uncertainty_metrics
     final = model_mod.fit_final(table, seed=config.SEED)
     if save_model:
         explain.save_model(final, model_dir, n_train=len(table), metrics=metrics)
 
-    rows, drops, counters = regret.run_regret(shot_df, game_models, final)     # 4
+    rows, drops, counters = regret.run_regret(
+        shot_df, game_models, final, calibration_residuals=calibration_residuals)  # 4
     if not rows:
         raise RuntimeError("no shots scored; refusing to export")
 
@@ -262,7 +274,8 @@ def run(export_dir: Path | str = config.EXPORTS, model_dir: Path | str = config.
     funnel += [{"stage": f"regret drop: {k}", "n": int(v)} for k, v in sorted(drops.items())]
     funnel.append({"stage": "regret rows exported", "n": len(shots_rows)})
 
-    summary = build_summary(funnel, metrics, low_conf, regret_df, lane_table, n_boot)
+    summary = build_summary(funnel, metrics, low_conf, regret_df, lane_table, n_boot,
+                            uncertainty_metrics)
     write_exports(shots_rows, frame_docs, summary, export_dir)
 
     for f in funnel:

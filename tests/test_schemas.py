@@ -31,14 +31,21 @@ def _row():
         "best_alt_player_id": 102, "pass_reachable": True, "margin": 3,
         "is_clutch": True, "clutch_margin_band": "<=5",
         "regret_raw": 0.5, "predicted_taken_quality": 0.45,
+        "regret_interval_90": [0.2, 0.8], "regret_interval_95": [0.1, 0.9],
+        "probability_positive_regret": 0.7, "uncertainty_draws": 2000,
     }
 
 
 def _frame():
     return {
         "offense": [
-            {"player_id": 101, "x": -30.0, "y": 4.0, "quality": 0.4, "is_shooter": True, "reachable": True},
-            {"player_id": 102, "x": -25.0, "y": -8.0, "quality": None, "is_shooter": False, "reachable": False},
+            {"player_id": 101, "x": -30.0, "y": 4.0, "quality": 0.4, "is_shooter": True, "reachable": True,
+             "predicted_quality": 0.45, "quality_interval_90": [0.3, 0.6],
+             "quality_interval_95": [0.2, 0.7], "probability_beats_taken": None,
+             "probability_best_available": 0.7},
+            {"player_id": 102, "x": -25.0, "y": -8.0, "quality": None, "is_shooter": False, "reachable": False,
+             "predicted_quality": None, "quality_interval_90": None, "quality_interval_95": None,
+             "probability_beats_taken": None, "probability_best_available": None},
         ],
         "defense": [{"player_id": 201, "x": -28.0, "y": 3.0}],
         "ball": [-30.0, 4.0],
@@ -60,7 +67,22 @@ def _summary():
     table = {b: _cell() for b in ("5", "6", "10")}
     return {
         "funnel": [{"stage": "all shots", "n": 1459}, {"stage": "location present", "n": 1433}],
-        "model": {"mae": 0.1, "rmse": 0.15, "r2": 0.4, "folds": 5},
+        "model": {
+            "mae": 0.1, "rmse": 0.15, "r2": 0.4, "folds": 5,
+            "uncertainty": {
+                "method": "game-disjoint held-out absolute-residual intervals",
+                "calibration_games": 10, "calibration_shots": 1000, "regret_draws": 2000,
+                "calibration_population": "held-out observed shooter shots",
+                "counterfactual_transferability": "not validated for hypothetical teammate positions",
+                "regret_interval_validation": "model-based residual bootstrap; no observed counterfactual target",
+                "regret_residual_sampling": "independent across candidate players (approximation)",
+                "quality_bounds": [0.0, 100.0],
+                "coverage": {
+                    "90": {"nominal_coverage": 0.9, "observed_coverage": 0.9, "mean_width": 20.0},
+                    "95": {"nominal_coverage": 0.95, "observed_coverage": 0.95, "mean_width": 25.0},
+                },
+            },
+        },
         "clutch": table,
         "sensitivity": {
             "margin_bands": copy.deepcopy(table),

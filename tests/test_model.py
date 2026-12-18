@@ -21,6 +21,7 @@ def test_cv_oof_covers_every_shot_and_groups_are_held_out():
     oof, m = model.cross_validate(t)
     assert sorted(oof["shot_id"]) == sorted(t["shot_id"])
     assert oof["oof_pred"].notna().all()
+    assert np.allclose(oof["oof_error"], oof["target"] - oof["oof_pred"])
     # each game appears in exactly one fold
     assert (oof.groupby("game_id")["fold"].nunique() == 1).all()
     assert m["folds"] == 5 and len(m["per_fold"]) == 5
@@ -52,6 +53,10 @@ def test_fit_final_and_predict_arbitrary_rows():
 
 
 def test_real_training_table_cv():
+    from src.config import DATA
+    if not (DATA / "matches.json").exists():
+        pytest.skip("Competition dataset not available")
+
     from src.training_table import build_training_table
     t, _ = build_training_table()
     oof, m = model.cross_validate(t)

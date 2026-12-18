@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "shots_regret.json",
-  "description": "Array with one row per shot (requirements R7.1, R7.4). regret_raw and predicted_taken_quality are additive columns.",
+  "description": "Array with one row per shot (requirements R7.1, R7.4). Prediction intervals and regret probabilities are additive uncertainty fields.",
   "type": "array",
   "items": { "$ref": "#/definitions/row" },
   "definitions": {
@@ -41,9 +41,19 @@
         "is_clutch": { "type": "boolean" },
         "clutch_margin_band": { "type": "string", "enum": ["none", "<=5", "<=6", "<=10"] },
         "regret_raw": { "type": "number" },
-        "predicted_taken_quality": { "type": ["number", "null"] }
+        "predicted_taken_quality": { "type": ["number", "null"] },
+        "regret_interval_90": { "$ref": "#/definitions/interval" },
+        "regret_interval_95": { "$ref": "#/definitions/interval" },
+        "probability_positive_regret": { "type": "number", "minimum": 0, "maximum": 1 },
+        "uncertainty_draws": { "type": "integer", "minimum": 1 }
       },
       "additionalProperties": true
+    },
+    "interval": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number" }
     }
   }
 }

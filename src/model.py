@@ -74,7 +74,8 @@ def cross_validate_with_models(table: pd.DataFrame, n_folds: int = N_FOLDS,
         per_fold.append(_metrics(y[te], pred[te]))
     assert not np.isnan(pred).any()
     oof = pd.DataFrame({"shot_id": table["shot_id"].to_numpy(),
-                        "game_id": groups, "fold": fold_of, "oof_pred": pred})
+                        "game_id": groups, "fold": fold_of, "target": y,
+                        "oof_pred": pred, "oof_error": y - pred})
     metrics = _metrics(y, pred)
     metrics["folds"] = n_folds
     metrics["per_fold"] = per_fold

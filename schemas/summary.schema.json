@@ -23,7 +23,29 @@
         "mae": { "type": "number" },
         "rmse": { "type": "number" },
         "r2": { "type": "number" },
-        "folds": { "type": "integer", "minimum": 1 }
+        "folds": { "type": "integer", "minimum": 1 },
+        "uncertainty": {
+          "type": "object",
+          "required": ["method", "calibration_games", "calibration_shots", "regret_draws", "coverage"],
+          "properties": {
+            "method": { "type": "string" },
+            "calibration_games": { "type": "integer", "minimum": 1 },
+            "calibration_shots": { "type": "integer", "minimum": 1 },
+            "regret_draws": { "type": "integer", "minimum": 1 },
+            "regret_residual_sampling": { "type": "string" },
+            "quality_bounds": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "coverage": {
+              "type": "object",
+              "required": ["90", "95"],
+              "properties": {
+                "90": { "$ref": "#/definitions/coverageMetric" },
+                "95": { "$ref": "#/definitions/coverageMetric" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": true
+        }
       },
       "additionalProperties": true
     },
@@ -67,6 +89,16 @@
   "additionalProperties": true,
   "definitions": {
     "nullableNumber": { "type": ["number", "null"] },
+    "coverageMetric": {
+      "type": "object",
+      "required": ["nominal_coverage", "observed_coverage", "mean_width"],
+      "properties": {
+        "nominal_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "observed_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mean_width": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
     "ci": {
       "type": "array",
       "minItems": 2,

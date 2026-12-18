@@ -140,9 +140,24 @@ function Replay({ shot, frame }: { shot: ShotRow; frame: FrameFile }) {
   const renderPlayer = (p: FrameOffense) => {
     const key = String(p.player_id);
     const hollow = !p.is_shooter && (!p.reachable || p.quality === null);
-    const title = `Player ${key}: ${
-      p.quality === null ? "quality n/a" : `quality ${p.quality.toFixed(1)}`
-    }${p.is_shooter ? " (shooter)" : p.reachable ? "" : " (not pass-reachable)"}`;
+    const interval = p.quality_interval_90;
+    const title = [
+      `Player ${key}`,
+      p.is_shooter ? "shooter" : p.reachable ? "reachable teammate" : "not pass-reachable",
+      p.predicted_quality === null || p.predicted_quality === undefined
+        ? "model estimate unavailable"
+        : `model estimate ${p.predicted_quality.toFixed(1)}`,
+      interval ? `90% prediction interval ${interval[0].toFixed(1)}–${interval[1].toFixed(1)}` : "",
+      p.quality_interval_95
+        ? `95% prediction interval ${p.quality_interval_95[0].toFixed(1)}–${p.quality_interval_95[1].toFixed(1)}`
+        : "",
+      p.probability_beats_taken === null || p.probability_beats_taken === undefined
+        ? ""
+        : `${(p.probability_beats_taken * 100).toFixed(0)}% chance estimate beats taken quality`,
+      p.probability_best_available === null || p.probability_best_available === undefined
+        ? ""
+        : `${(p.probability_best_available * 100).toFixed(0)}% chance best available`,
+    ].filter(Boolean).join(" · ");
     return (
       <g key={key}>
         <title>{title}</title>
@@ -170,20 +185,38 @@ function Replay({ shot, frame }: { shot: ShotRow; frame: FrameFile }) {
 
   return (
     <div>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 16, flexWrap: "wrap" }}>
-        <div
-          aria-label="Regret"
-          style={{ fontSize: 40, fontWeight: 700, color: shot.regret > 0 ? "#b91c1c" : "#166534" }}
-        >
+      <div className="replay-regret-summary">
+        <div className={shot.regret > 0 ? "replay-regret-value has-regret" : "replay-regret-value"} aria-label="Regret">
           Regret {shot.regret.toFixed(1)}
         </div>
-        <div style={{ fontSize: 14 }}>
+        <div className="replay-regret-detail">
           taken {shot.taken_quality.toFixed(1)} → best available {shot.best_available_quality.toFixed(1)}
           {" · "}
           {shot.outcome ? "made" : "missed"}
           {bestIsShooter || !showAlt ? " · shooter was the best option" : ""}
         </div>
       </div>
+      {shot.regret_interval_90 && (
+        <div className="replay-uncertainty-summary">
+          <span>
+            90% regret prediction interval: <strong>
+              {shot.regret_interval_90[0].toFixed(1)}–{shot.regret_interval_90[1].toFixed(1)}
+            </strong>
+          </span>
+          {shot.regret_interval_95 && (
+            <span>
+              95% interval: <strong>
+                {shot.regret_interval_95[0].toFixed(1)}–{shot.regret_interval_95[1].toFixed(1)}
+              </strong>
+            </span>
+          )}
+          {shot.probability_positive_regret !== undefined && (
+            <span>
+              P(regret &gt; 0): <strong>{(shot.probability_positive_regret * 100).toFixed(0)}%</strong>
+            </span>
+          )}
+        </div>
+      )}
       <svg
         viewBox="-48 -26 49 52"
         role="img"
@@ -219,6 +252,53 @@ function Replay({ shot, frame }: { shot: ShotRow; frame: FrameFile }) {
           <title>Ball</title>
         </circle>
       </svg>
+      <div className="replay-player-estimates" aria-label="Player shot-quality estimates">
+        <div className="replay-estimate-title">
+          <strong>PLAYER ESTIMATES</strong>
+          <span>Ranges calibrated on observed shots; teammate coverage unverified</span>
+        </div>
+        <div className="replay-estimate-heading" aria-hidden="true">
+          <span>PLAYER</span>
+          <span>ACTUAL / MODEL</span>
+          <span>90% RANGE</span>
+          <span>P&gt;TAKEN/BEST</span>
+        </div>
+        {frame.offense.map((p) => (
+          <div className="replay-estimate-row" key={`estimate-${String(p.player_id)}`}>
+            <span className="estimate-player">
+              <span className={p.is_shooter ? "estimate-dot shooter-dot" : "estimate-dot"} />
+              {p.is_shooter ? "Shooter" : `Player ${p.player_id}`}
+            </span>
+            {p.quality === null || p.quality === undefined ? (
+              <span className="estimate-unavailable">Not scored</span>
+            ) : (
+              <>
+                <span className="estimate-quality" title={p.is_shooter
+                  ? `Actual shotQuality ${p.quality.toFixed(1)}; model prediction ${p.predicted_quality?.toFixed(1) ?? "unavailable"}`
+                  : `Model predicted shotQuality ${p.predicted_quality?.toFixed(1) ?? p.quality.toFixed(1)}`}>
+                  {p.is_shooter
+                    ? `${p.quality.toFixed(1)} / ${p.predicted_quality?.toFixed(1) ?? "n/a"}`
+                    : `Model ${p.predicted_quality?.toFixed(1) ?? p.quality.toFixed(1)}`}
+                </span>
+                <span className="estimate-range">
+                  {p.quality_interval_90
+                    ? `${p.quality_interval_90[0].toFixed(1)}–${p.quality_interval_90[1].toFixed(1)}`
+                    : "Range n/a"}
+                </span>
+                <span className="estimate-probability" title="Probability of beating the actual shot / probability of being the best available option">
+                  {p.probability_beats_taken === null || p.probability_beats_taken === undefined
+                    ? "—"
+                    : `${(p.probability_beats_taken * 100).toFixed(0)}%`}
+                  {" / "}
+                  {p.probability_best_available === null || p.probability_best_available === undefined
+                    ? "—"
+                    : `${(p.probability_best_available * 100).toFixed(0)}%`}
+                </span>
+              </>
+            )}
+          </div>
+        ))}
+      </div>
       <Legend />
       <Key />
     </div>
