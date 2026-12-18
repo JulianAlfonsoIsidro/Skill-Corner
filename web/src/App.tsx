@@ -60,8 +60,8 @@ export default function App() {
           <span className="eyebrow"><span className="status-dot" /> COUNTERFACTUAL SHOT ANALYSIS</span>
           <h1>Clutch Shot<br /><span>Regret.</span></h1>
           <p>
-            Was there a better look on the floor? Explore shot quality, passing options,
-            and how decision regret shifts in the final minutes.
+            Was there a better look on the floor? Explore shot quality and reachable passing options.
+            Across every tested margin band, the data found no statistically detectable clutch difference.
           </p>
           <div className="hero-footnote">
             <span>01 — 10 GAMES</span>

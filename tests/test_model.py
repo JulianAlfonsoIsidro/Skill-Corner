@@ -53,6 +53,10 @@ def test_fit_final_and_predict_arbitrary_rows():
 
 
 def test_real_training_table_cv():
+    from src.config import DATA
+    if not (DATA / "matches.json").exists():
+        pytest.skip("Competition dataset not available")
+
     from src.training_table import build_training_table
     t, _ = build_training_table()
     oof, m = model.cross_validate(t)
